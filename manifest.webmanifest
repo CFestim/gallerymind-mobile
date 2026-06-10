@@ -1,9 +1,9 @@
 {
-  "name": "GalleryMind Mobile Prototype",
+  "name": "GalleryMind Mobile Demo",
   "short_name": "GalleryMind",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#eef8fd",
-  "theme_color": "#0f7ec2",
-  "description": "Mobiler Usability-Prototyp einer intelligenten Galerie-App."
+  "background_color": "#f7fbff",
+  "theme_color": "#35b8e8",
+  "icons": [{ "src": "logo.svg", "sizes": "256x256", "type": "image/svg+xml", "purpose": "any maskable" }]
 }

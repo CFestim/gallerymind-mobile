@@ -3,186 +3,178 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f7ec2" />
-  <title>GalleryMind Mobile – Intelligente Galerie-App</title>
+  <meta name="theme-color" content="#f7fbff" />
+  <meta name="description" content="GalleryMind – moderne Mobile-Demo für intelligentes Galerie-Aufräumen." />
+  <title>GalleryMind – Mobile Demo</title>
   <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="mobile-app" id="app">
-    <header class="mobile-header">
-      <div class="brand-row">
-        <div class="logo" aria-hidden="true">GM</div>
-        <div>
-          <strong>GalleryMind</strong>
-          <span>Lokale Galerie-Analyse</span>
-        </div>
+  <div class="app-shell" id="app">
+    <div class="ambient ambient-a" aria-hidden="true"></div>
+    <div class="ambient ambient-b" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <button class="icon-btn back-btn" id="backBtn" aria-label="Zurück">‹</button>
+      <button class="brand" data-action="go" data-target="home" aria-label="Zur Startseite">
+        <img src="logo.svg" alt="" class="brand-logo" />
+        <span><strong>GalleryMind</strong><small id="topSubtitle">Galerie aufräumen</small></span>
+      </button>
+      <div class="top-actions">
+        <button class="icon-btn" id="infoBtn" aria-label="Kurzanleitung öffnen">i</button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Einstellungen öffnen">⚙</button>
       </div>
-      <button class="icon-btn" id="openInfo" aria-label="Informationen öffnen">?</button>
     </header>
 
-    <main class="screen-wrap" tabindex="-1">
-      <section class="screen active" id="home" aria-labelledby="homeTitle">
-        <div class="hero-phone-card">
-          <span class="pill">Smartphone-Prototyp</span>
-          <h1 id="homeTitle">Galerie in wenigen Klicks aufräumen.</h1>
-          <p>Die App erkennt ähnliche Bilder, schützt wichtige Fotos und zeigt vor dem Löschen eine klare Vorschau.</p>
-          <div class="storage-card">
-            <div class="ring" aria-label="Speicher fast voll"><span>78%</span></div>
-            <div>
-              <strong>Speicher fast voll</strong>
-              <p>18 Beispielbilder • 742 MB potenziell unnötige Daten</p>
-            </div>
+    <main class="viewport" id="viewport">
+      <section class="screen active" id="screen-home" data-title="Galerie aufräumen">
+        <div class="hero reveal">
+          <div class="hero-kicker">
+            <span class="pill">Neue Demo</span>
+            <span class="status-dot">lokal · sicher · schnell</span>
           </div>
-          <button class="primary full" id="startScan" data-track="start-scan">Analyse starten</button>
-          <button class="secondary full" id="startSwipeFromHome" data-track="start-swipe-home">Swipe-Aufräumen starten</button>
+          <h1>Räum deine Galerie auf, ohne dich durch jedes Bild zu quälen.</h1>
+          <p>GalleryMind findet doppelte, ähnliche und unscharfe Fotos. Du prüfst Vorschläge gesammelt oder entscheidest spielerisch per Swipe.</p>
+          <div class="phone-preview" aria-hidden="true">
+            <div class="preview-card p1"><span></span></div>
+            <div class="preview-card p2"><span></span></div>
+            <div class="preview-card p3"><span></span></div>
+            <div class="preview-core"><img src="logo.svg" alt="" /></div>
+          </div>
+          <button class="primary big" data-action="start-analysis">Galerie analysieren</button>
+          <button class="text-link" data-action="guide">Wie funktioniert die Demo?</button>
         </div>
 
-        <div class="quick-grid">
-          <article><strong>≤ 3</strong><span>Klicks Ziel</span></article>
-          <article><strong>90%</strong><span>Erkennung</span></article>
-          <article><strong>&lt; 60s</strong><span>Analyse / 1000 Bilder</span></article>
-          <article><strong>lokal</strong><span>Datenschutz</span></article>
+        <div class="metric-strip reveal delay-1" aria-label="Demo-Kennzahlen">
+          <div><strong id="homePhotos">1.284</strong><small>Beispielfotos</small></div>
+          <div><strong id="homeSpace">3,7 GB</strong><small>Aufräumpotenzial</small></div>
+          <div><strong id="homeMarked">0</strong><small>im Papierkorb</small></div>
         </div>
 
-        <section class="card info-card">
-          <h2>Warum diese Lösung?</h2>
-          <p>Viele Nutzer brechen das manuelle Löschen ab, weil sie jedes Foto einzeln prüfen und mehrfach bestätigen müssen. Dieser mobile Prototyp zeigt genau den getesteten Kern-Flow: analysieren, Bildgruppen prüfen, Auswahl kontrollieren und gesammelt löschen.</p>
+        <section class="section-head reveal delay-2">
+          <div><span class="eyebrow">Direkt loslegen</span><h2>Wähle deinen Flow</h2></div>
         </section>
+
+        <div class="action-grid reveal delay-2">
+          <button class="feature-card" data-action="go" data-target="groups">
+            <span class="feature-icon">◎</span>
+            <strong>Gruppen prüfen</strong>
+            <small>Ähnliche Bilder gesammelt auswählen</small>
+          </button>
+          <button class="feature-card featured" data-action="go" data-target="swipe">
+            <span class="feature-icon">↔</span>
+            <strong>Swipe Cleanup</strong>
+            <small>Links löschen · rechts behalten</small>
+          </button>
+        </div>
+
+        <button class="smart-card reveal delay-3" data-action="go" data-target="groups">
+          <div class="smart-stack"><i></i><i></i><i></i></div>
+          <span><strong>41 Vorschläge bereit</strong><small>Duplikate, Screenshots und unscharfe Serienbilder</small></span>
+          <b>›</b>
+        </button>
       </section>
 
-      <section class="screen" id="scan" aria-labelledby="scanTitle">
-        <div class="card scan-card">
-          <h1 id="scanTitle">Lokale Bildanalyse</h1>
-          <p>Im Prototyp wird die KI-Analyse simuliert. Die Bedienung entspricht aber einem echten mobilen Ablauf.</p>
-          <label class="switch-row">
-            <input type="checkbox" checked disabled />
-            <span>Lokale Verarbeitung bevorzugen</span>
-          </label>
-          <label class="switch-row">
-            <input type="checkbox" id="cloudToggle" />
-            <span>Cloud-Verbesserung optional erlauben</span>
-          </label>
-          <button class="primary full" id="runScan" data-track="run-scan">Galerie analysieren</button>
-        </div>
-
-        <div class="card progress-card">
-          <div class="progress-head">
-            <strong>Fortschritt</strong>
-            <span id="progressNumber">0%</span>
-          </div>
-          <div class="progress"><span id="progressBar"></span></div>
-          <p id="progressText">Noch nicht gestartet.</p>
-          <ul class="checklist" id="scanChecklist">
-            <li>Duplikate erkennen</li>
-            <li>Ähnliche Motive gruppieren</li>
-            <li>Favoriten schützen</li>
-            <li>Speicherersparnis berechnen</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="screen" id="groups" aria-labelledby="groupsTitle">
-        <div class="top-section">
-          <div>
-            <h1 id="groupsTitle">Bildgruppen</h1>
-            <p>Tippe auf ein Bild für Vorschau. Die beste Aufnahme bleibt geschützt.</p>
-          </div>
-          <button class="secondary" id="selectSafe" data-track="select-safe">Sicher auswählen</button>
-        </div>
-        <div id="groupList" class="group-list"></div>
-      </section>
-
-      <section class="screen" id="swipe" aria-labelledby="swipeTitle">
-        <div class="top-section">
-          <div>
-            <h1 id="swipeTitle">Swipe-Aufräumen</h1>
-            <p>Zufällige Bilder schnell prüfen: links löschen, rechts behalten. So wird die monotone Einzelentscheidung spielerischer und schneller.</p>
-          </div>
-          <button class="secondary" id="shuffleSwipe" data-track="shuffle-swipe">Neu mischen</button>
-        </div>
-
-        <div class="swipe-stats" id="swipeStats"></div>
-
-        <div class="swipe-stage" id="swipeStage" aria-live="polite">
-          <div class="swipe-hint left">Löschen</div>
-          <div class="swipe-hint right">Behalten</div>
-          <div id="swipeDeck" class="swipe-deck"></div>
-        </div>
-
-        <div class="swipe-actions">
-          <button class="swipe-choice delete" id="swipeDeleteBtn" data-track="swipe-button-delete" aria-label="Aktuelles Bild löschen">← Löschen</button>
-          <button class="swipe-choice keep" id="swipeKeepBtn" data-track="swipe-button-keep" aria-label="Aktuelles Bild behalten">Behalten →</button>
-        </div>
-
-        <section class="card info-card">
-          <h2>Warum das in den Artefakten passt</h2>
-          <p>Der Modus reduziert monotones Einzellöschen, macht Entscheidungen schneller und behält trotzdem Kontrolle durch klare Vorschau, Schutzstatus und Rückgängig-Funktion.</p>
-        </section>
-      </section>
-
-      <section class="screen" id="review" aria-labelledby="reviewTitle">
-        <div class="top-section">
-          <div>
-            <h1 id="reviewTitle">Löschprüfung</h1>
-            <p>Keine automatische Löschung ohne Zustimmung.</p>
-          </div>
-        </div>
-        <div class="summary-strip" id="deleteSummary"></div>
-        <div id="selectedPreview" class="selected-preview"></div>
-        <div class="sticky-action">
-          <button class="danger full" id="confirmDelete" data-track="confirm-delete">Ausgewählte löschen</button>
+      <section class="screen" id="screen-analyze" data-title="Analyse">
+        <div class="analysis-card reveal">
+          <div class="scanner" aria-hidden="true"><img src="logo.svg" alt="" /><span></span></div>
+          <span class="eyebrow">Lokale Analyse</span>
+          <h1>Wir sortieren vor. Du entscheidest.</h1>
+          <p>Die Demo simuliert eine schnelle, lokale Analyse und schützt Favoriten vor versehentlichem Löschen.</p>
+          <div class="progress-shell"><div id="progressBar"></div></div>
+          <div class="analysis-meta"><strong id="progressLabel">0%</strong><small id="scanStatus">Vorbereitung…</small></div>
         </div>
       </section>
 
-      <section class="screen" id="flow" aria-labelledby="flowTitle">
-        <h1 id="flowTitle">User-Flow für den Handy-Test</h1>
-        <p class="muted">Fokus: ähnliche Bilder finden und gesammelt löschen.</p>
-        <ol class="timeline">
-          <li><b>Start</b><span>Nutzer sieht Speicherproblem und Nutzenversprechen.</span></li>
-          <li><b>Analyse</b><span>Nutzer startet lokale Analyse und versteht Datenschutz.</span></li>
-          <li><b>Gruppen</b><span>Nutzer prüft ähnliche Bilder in Kartenform.</span></li>
-          <li><b>Swipe-Modus</b><span>Nutzer kann zufällige Bilder schnell per links/rechts-Geste löschen oder behalten.</span></li>
-          <li><b>Kontrolle</b><span>Nutzer schützt wichtige Bilder oder wählt sie ab.</span></li>
-          <li><b>Löschen</b><span>Eine Bestätigung oder Swipe-Löschung mit Undo-Möglichkeit.</span></li>
-        </ol>
-        <button class="ghost full" id="exportLog" data-track="export-log">Testlog exportieren</button>
-        <button class="ghost full" id="resetDemo" data-track="reset-demo">Demo zurücksetzen</button>
+      <section class="screen" id="screen-groups" data-title="Prüfen">
+        <div class="screen-head reveal">
+          <span class="eyebrow">KI-Vorschläge</span>
+          <h1>Ganze Fotogruppen in wenigen Sekunden prüfen.</h1>
+          <p>Tippe auf eine Gruppe für die Vorschau oder markiere Vorschläge direkt für den Papierkorb.</p>
+        </div>
+        <div class="chips reveal delay-1" role="tablist" aria-label="Filter">
+          <button class="chip active" data-filter="all">Alle</button>
+          <button class="chip" data-filter="duplicates">Duplikate</button>
+          <button class="chip" data-filter="blurry">Unscharf</button>
+          <button class="chip" data-filter="screenshots">Screenshots</button>
+        </div>
+        <div class="group-list" id="groupList"></div>
+      </section>
+
+      <section class="screen" id="screen-swipe" data-title="Swipe Cleanup">
+        <div class="swipe-header reveal">
+          <div><span class="eyebrow">Anti-Monotonie-Modus</span><h1>Swipe dich durch zufällige Vorschläge.</h1></div>
+          <button class="soft-btn" id="shuffleBtn">Mischen</button>
+        </div>
+        <div class="swipe-hint reveal delay-1"><span>← löschen</span><small>Wischen oder Buttons nutzen</small><span>behalten →</span></div>
+        <div class="swipe-stage reveal delay-2" id="swipeStage" aria-live="polite"></div>
+        <div class="swipe-controls reveal delay-3">
+          <button class="round-btn delete" id="deleteBtn" aria-label="Bild löschen">✕</button>
+          <button class="round-btn undo" id="undoBtn" aria-label="Aktion rückgängig">↺</button>
+          <button class="round-btn keep" id="keepBtn" aria-label="Bild behalten">✓</button>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-review" data-title="Papierkorb">
+        <div class="screen-head reveal">
+          <span class="eyebrow">Sicher löschen</span>
+          <h1>Erst prüfen, dann endgültig entfernen.</h1>
+          <p>Alle markierten Fotos landen zuerst hier. So bleibt der Flow schnell, aber kontrolliert.</p>
+        </div>
+        <div class="summary reveal delay-1">
+          <div><strong id="reviewCount">0</strong><small>markiert</small></div>
+          <div><strong id="reviewSpace">0 MB</strong><small>frei</small></div>
+          <div><strong id="reviewSaved">0</strong><small>behalten</small></div>
+        </div>
+        <div class="review-grid" id="reviewGrid"></div>
+        <button class="primary sticky" id="finalDeleteBtn">Endgültig löschen</button>
+      </section>
+
+      <section class="screen" id="screen-profile" data-title="Profil">
+        <div class="screen-head reveal">
+          <span class="eyebrow">Fortschritt</span>
+          <h1>Deine Galerie wird wieder übersichtlich.</h1>
+          <p>Der Prototyp zeigt, wie Zeitersparnis, Kontrolle und ein angenehmer Aufräum-Flow zusammenpassen.</p>
+        </div>
+        <div class="score-card reveal delay-1">
+          <div class="score-ring"><span id="scoreValue">74%</span></div>
+          <div><strong>Galerie-Score</strong><small id="scoreText">Deine Galerie ist deutlich übersichtlicher als vorher.</small></div>
+        </div>
+        <div class="settings-card reveal delay-2">
+          <button data-action="settings"><span>⚙</span><strong>Einstellungen</strong><small>Design, Bewegung und Demo-Modus</small></button>
+          <button data-action="guide"><span>i</span><strong>Kurzanleitung</strong><small>Optional: App-Flow kurz erklären</small></button>
+          <button data-action="privacy"><span>🛡</span><strong>Privatsphäre</strong><small>Lokale Analyse, keine Auto-Löschung</small></button>
+          <button id="exportBtn"><span>⇩</span><strong>Testlog exportieren</strong><small>Für Nutzertest und Eyetracking</small></button>
+          <button id="resetBtn" class="danger-line"><span>↺</span><strong>Demo zurücksetzen</strong><small>Startzustand für den nächsten Tester</small></button>
+        </div>
       </section>
     </main>
 
-    <nav class="bottom-nav" aria-label="Mobile Navigation">
-      <button class="nav-btn active" data-view="home"><span>⌂</span>Start</button>
-      <button class="nav-btn" data-view="scan"><span>◎</span>Analyse</button>
-      <button class="nav-btn" data-view="groups"><span>▦</span>Gruppen</button>
-      <button class="nav-btn" data-view="swipe"><span>⇄</span>Swipe</button>
-      <button class="nav-btn" data-view="review"><span>✓</span>Prüfen</button>
-      <button class="nav-btn" data-view="flow"><span>↳</span>Flow</button>
+    <nav class="bottom-nav" aria-label="Hauptnavigation">
+      <button class="nav active" data-action="go" data-target="home"><span>⌂</span><small>Home</small></button>
+      <button class="nav" data-action="go" data-target="groups"><span>◎</span><small>Prüfen</small></button>
+      <button class="nav nav-main" data-action="go" data-target="swipe"><span>↔</span><small>Swipe</small></button>
+      <button class="nav" data-action="go" data-target="review"><span>⌫</span><small>Korb</small></button>
+      <button class="nav" data-action="go" data-target="profile"><span>◇</span><small>Profil</small></button>
     </nav>
   </div>
 
-  <dialog id="previewDialog" aria-labelledby="dialogTitle">
-    <div class="sheet">
-      <div class="sheet-handle" aria-hidden="true"></div>
-      <button class="icon-btn close" id="closeDialog" aria-label="Vorschau schließen">×</button>
-      <div id="dialogImage" class="large-preview"></div>
-      <h2 id="dialogTitle">Bildvorschau</h2>
-      <p id="dialogMeta"></p>
-      <div class="sheet-actions">
-        <button class="secondary full" id="toggleFromDialog" data-track="dialog-toggle">Auswahl ändern</button>
-        <button class="ghost full" id="protectImage" data-track="protect-image">Bild schützen</button>
-      </div>
-    </div>
-  </dialog>
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="sheet" id="sheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div id="sheetContent"></div>
+  </aside>
 
-  <dialog id="infoDialog" aria-labelledby="infoTitle">
-    <div class="sheet">
-      <div class="sheet-handle" aria-hidden="true"></div>
-      <button class="icon-btn close" id="closeInfo" aria-label="Info schließen">×</button>
-      <h2 id="infoTitle">Nutzertest-Hinweis</h2>
-      <p>Dieser Prototyp ist für Smartphones optimiert: große Touch-Flächen, Bottom-Navigation, klare Vorschau, wenige Schritte, ein Swipe-Aufräummodus gegen monotones Löschen und ein exportierbarer Testlog für Klicks und Aktionen.</p>
-      <p><strong>Testaufgabe:</strong> Starte die Analyse, wähle sichere Löschvorschläge aus oder nutze den Swipe-Modus: links löschen, rechts behalten. Prüfe anschließend die Auswahl und lösche gesammelt.</p>
-    </div>
+  <dialog class="modal" id="confirmModal">
+    <form method="dialog">
+      <h2 id="modalTitle">Bestätigen</h2>
+      <p id="modalText">Möchtest du fortfahren?</p>
+      <div class="modal-actions">
+        <button class="secondary" value="cancel">Abbrechen</button>
+        <button class="primary" id="modalConfirm" value="confirm">Bestätigen</button>
+      </div>
+    </form>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

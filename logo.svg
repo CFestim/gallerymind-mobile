@@ -1,0 +1,22 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="34" y1="26" x2="220" y2="226" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35B8E8"/>
+      <stop offset="0.55" stop-color="#7C5CFF"/>
+      <stop offset="1" stop-color="#4FD6B1"/>
+    </linearGradient>
+    <linearGradient id="card" x1="70" y1="58" x2="188" y2="196" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EAF8FF"/>
+    </linearGradient>
+    <filter id="shadow" x="20" y="20" width="216" height="216" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#2E6F9B" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect x="28" y="28" width="200" height="200" rx="58" fill="url(#bg)" filter="url(#shadow)"/>
+  <path d="M82 86C82 76.0589 90.0589 68 100 68H158C167.941 68 176 76.0589 176 86V168C176 177.941 167.941 186 158 186H100C90.0589 186 82 177.941 82 168V86Z" fill="url(#card)"/>
+  <path d="M70 106C66.5 97 71.5 87.5 81 84L132 65.5C141.5 62 151.5 67 155 76L158 84H100C87.85 84 78 93.85 78 106V172L70 106Z" fill="white" fill-opacity="0.78"/>
+  <circle cx="114" cy="111" r="16" fill="#35B8E8" fill-opacity="0.9"/>
+  <path d="M96 163L121.5 134L139 154L151 141L166 163H96Z" fill="#7C5CFF" fill-opacity="0.9"/>
+  <path d="M184 92L193.5 111.5L215 115L199.5 130.5L203.5 152L184 141.5L164.5 152L168.5 130.5L153 115L174.5 111.5L184 92Z" fill="#4FD6B1" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+</svg>
